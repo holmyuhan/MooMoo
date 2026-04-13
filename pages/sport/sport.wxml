@@ -1,0 +1,62 @@
+<navigation-bar title="运动养成局" color="#5a4a3d" background="rgba(248, 243, 233, 0.92)"></navigation-bar>
+
+<view class="page-shell inner-page">
+  <scroll-view class="page-scroll" scroll-y="true" enable-flex="true" show-scrollbar="false">
+    <view class="zen-hero">
+      <text class="page-badge">小满</text>
+      <text class="hero-kicker">数据同步 · AI 跟练 · 传统运动</text>
+      <text class="hero-title">运动养成局</text>
+      <text class="hero-desc">保持同一套新中式禅意语言，把设备、动作与计划收进一页，让运动也拥有生命树式的稳定感。</text>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">设备与身体数据</text>
+      <block wx:for="{{deviceStatus}}" wx:key="name">
+        <view class="zen-row device-row">
+          <view>
+            <text class="card-title">{{item.name}}</text>
+            <text class="card-desc">{{item.detail}}</text>
+          </view>
+          <text class="zen-tag">{{item.status}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">近期运动数据</text>
+      <view class="metrics-grid">
+        <block wx:for="{{sportMetrics}}" wx:key="label">
+          <view class="metric-card metric-pane">
+            <text class="meta-text">{{item.label}}</text>
+            <text class="value-text metric-value-num">{{item.value}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">核心功能入口</text>
+      <block wx:for="{{trainingCards}}" wx:key="title">
+        <view class="plan-card training-card">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.desc}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block page-bottom-gap">
+      <text class="section-title">推荐跟练动作</text>
+      <block wx:for="{{routines}}" wx:key="name">
+        <view class="list-card routine-card">
+          <view class="routine-head">
+            <text class="card-title">{{item.name}}</text>
+            <text class="gold-text routine-time">{{item.time}}</text>
+          </view>
+          <text class="card-desc routine-note">{{item.note}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <tab-bar current="sport"></tab-bar>
+</view>

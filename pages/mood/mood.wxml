@@ -1,0 +1,59 @@
+<navigation-bar title="安心对话舱" color="#5a4a3d" background="rgba(248, 243, 233, 0.92)"></navigation-bar>
+
+<view class="page-shell inner-page">
+  <scroll-view class="page-scroll" scroll-y="true" enable-flex="true" show-scrollbar="false">
+    <view class="zen-hero">
+      <text class="page-badge">小满</text>
+      <text class="hero-kicker">数字人陪聊 · 摄入分析 · 弥补计划</text>
+      <text class="hero-title">安心对话舱</text>
+      <text class="hero-desc">把焦虑安放在柔和的留白里，用和生命树页一致的深棕、暖金与米白语言，帮助用户稳定下一步。</text>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">近期情绪与身体反馈</text>
+      <block wx:for="{{emotionTrend}}" wx:key="day">
+        <view class="zen-row trend-row">
+          <view>
+            <text class="card-title">{{item.day}} · {{item.mood}}</text>
+            <text class="card-desc">{{item.note}}</text>
+          </view>
+          <text class="zen-tag">记录</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">这次超额摄入发生了什么</text>
+      <view class="result-card overeat-card">
+        <text class="value-text overeat-number">{{overeatSummary.calories}}</text>
+        <text class="meta-text overeat-label">额外摄入</text>
+        <text class="card-desc">诱因：{{overeatSummary.reason}}</text>
+        <text class="card-desc">影响：{{overeatSummary.impact}}</text>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">数字人给出的弥补计划</text>
+      <view class="list-card repair-card">
+        <block wx:for="{{repairPlan}}" wx:key="*this">
+          <view class="repair-item">
+            <text class="gold-text repair-index">{{index + 1}}</text>
+            <text class="card-desc repair-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block page-bottom-gap">
+      <text class="section-title">陪伴式对话</text>
+      <block wx:for="{{chatMessages}}" wx:key="text">
+        <view class="chat-card dialogue-card dialogue-card--{{item.role}}">
+          <text class="meta-text">{{item.role === 'ai' ? '数字人' : '你'}}</text>
+          <text class="card-desc dialogue-text">{{item.text}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <tab-bar current="mood"></tab-bar>
+</view>

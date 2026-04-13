@@ -1,0 +1,64 @@
+<navigation-bar title="社区与补给站" color="#5a4a3d" background="rgba(248, 243, 233, 0.92)"></navigation-bar>
+
+<view class="page-shell inner-page">
+  <scroll-view class="page-scroll" scroll-y="true" enable-flex="true" show-scrollbar="false">
+    <view class="zen-hero">
+      <text class="page-badge">小满</text>
+      <text class="hero-kicker">养生热点 · 同频搭子 · 节气补给站</text>
+      <text class="hero-title">社区与补给站</text>
+      <text class="hero-desc">延续生命树页的配色和留白，让社区、标签、商品都像同一本节气手帐里的内容。</text>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">最近热点养生话题</text>
+      <block wx:for="{{hotTopics}}" wx:key="title">
+        <view class="zen-row topic-row">
+          <view>
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">适合围观经验、收藏食谱与参与发帖</text>
+          </view>
+          <text class="zen-tag">{{item.heat}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">我的养生标签</text>
+      <view class="tag-card label-card">
+        <view class="chip-row label-chips">
+          <block wx:for="{{tags}}" wx:key="*this">
+            <text class="soft-chip">{{item}}</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">推荐同频搭子</text>
+      <block wx:for="{{buddies}}" wx:key="name">
+        <view class="zen-row buddy-row">
+          <view>
+            <text class="card-title">{{item.name}}</text>
+            <text class="card-desc">{{item.vibe}}</text>
+          </view>
+          <text class="zen-tag">{{item.match}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block page-bottom-gap">
+      <text class="section-title">节气补给站</text>
+      <block wx:for="{{products}}" wx:key="name">
+        <view class="zen-product-card product-row">
+          <view>
+            <text class="card-title">{{item.name}}</text>
+            <text class="meta-text">{{item.tag}}</text>
+          </view>
+          <text class="value-text product-price">{{item.price}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <tab-bar current="community"></tab-bar>
+</view>

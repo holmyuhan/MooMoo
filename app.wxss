@@ -1,0 +1,248 @@
+/** app.wxss **/
+page {
+  --bg: #f8f3e9;
+  --paper: #f5efe3;
+  --paper-strong: #fbf7ef;
+  --ink: #5a4a3d;
+  --ink-soft: #7b6a59;
+  --gold: #d4b86a;
+  --gold-soft: #eadcb0;
+  --brown-deep: #5a4a3d;
+  --brown-soft: #8b7663;
+  --line: rgba(90, 74, 61, 0.12);
+  --shadow: 0 16rpx 38rpx rgba(90, 74, 61, 0.08);
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top right, rgba(212, 184, 106, 0.12), transparent 24%),
+    linear-gradient(180deg, #fbf7ef 0%, #f8f3e9 46%, #f4ede1 100%);
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC", serif;
+}
+
+view,
+text,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  line-height: normal;
+}
+
+button::after {
+  border: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 0 24rpx 34rpx;
+}
+
+.page-scroll {
+  height: calc(100vh - 180rpx);
+  white-space: normal;
+}
+
+.zen-hero,
+.panel,
+.metric-card,
+.list-card,
+.plan-card,
+.product-card,
+.tag-card,
+.chat-card,
+.community-card,
+.photo-frame,
+.result-card,
+.soft-card {
+  border-radius: 28rpx;
+  background: rgba(251, 247, 239, 0.96);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.zen-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12rpx;
+  padding: 30rpx;
+  background:
+    radial-gradient(circle at top right, rgba(212, 184, 106, 0.18), transparent 22%),
+    linear-gradient(180deg, rgba(251, 247, 239, 0.98), rgba(243, 236, 224, 0.98));
+}
+
+.zen-hero::after {
+  content: '';
+  position: absolute;
+  right: 24rpx;
+  top: 18rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(212, 184, 106, 0.18);
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--brown-deep);
+  color: var(--paper-strong);
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.hero-kicker,
+.hero-title,
+.hero-desc,
+.section-title,
+.section-subtitle,
+.card-title,
+.card-desc,
+.value-text,
+.meta-text,
+.gold-text,
+.label-text,
+.button-text {
+  display: block;
+}
+
+.hero-kicker {
+  font-size: 22rpx;
+  color: var(--brown-soft);
+  letter-spacing: 6rpx;
+}
+
+.hero-title {
+  margin-top: 16rpx;
+  font-size: 50rpx;
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.hero-desc {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.section-block {
+  margin-top: 24rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--brown-deep);
+  letter-spacing: 2rpx;
+}
+
+.section-subtitle {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.card-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.value-text,
+.gold-text {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.value-text {
+  font-size: 34rpx;
+}
+
+.gold-text {
+  font-size: 26rpx;
+}
+
+.meta-text,
+.label-text {
+  font-size: 20rpx;
+  color: var(--brown-soft);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.soft-chip {
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(90, 74, 61, 0.08);
+  color: var(--ink);
+  font-size: 22rpx;
+}
+
+.zen-list-card,
+.zen-row,
+.zen-action-card,
+.zen-product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 28rpx;
+  background: rgba(251, 247, 239, 0.96);
+  box-shadow: var(--shadow);
+}
+
+.zen-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(212, 184, 106, 0.3);
+  color: var(--brown-deep);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.zen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 34rpx;
+  border-radius: 999rpx;
+  background: var(--brown-deep);
+  color: var(--paper-strong);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.zen-divider {
+  height: 2rpx;
+  margin: 18rpx 0;
+  background: var(--line);
+}

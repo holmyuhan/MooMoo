@@ -1,0 +1,130 @@
+<navigation-bar title="moomoo肉肉社区" back="{{false}}" color="#5a4a3d" background="rgba(248, 243, 233, 0.92)"></navigation-bar>
+
+<view class="page-shell home-page">
+  <scroll-view class="page-scroll" scroll-y="true" enable-flex="true" show-scrollbar="false">
+    <view class="zen-hero home-hero">
+      <text class="page-badge">小满</text>
+      <text class="hero-kicker">节气天气 · 饮食建议 · 运动建议 · 情绪建议</text>
+      <text class="hero-title">今天是小满，适合慢慢养轻盈</text>
+      <text class="hero-desc">{{seasonalCard.tagline}}</text>
+      <view class="weather-row">
+        <text class="meta-text">今日天气</text>
+        <text class="card-desc weather-text-main">{{seasonalCard.weather}}</text>
+      </view>
+      <view class="season-tip-board">
+        <block wx:for="{{seasonalTips}}" wx:key="type">
+          <view class="soft-card season-tip-item">
+            <text class="gold-text">{{item.type}}</text>
+            <text class="card-desc season-tip-text">{{item.tip}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="tree-function-card">
+        <view class="tree-scene-head">
+          <text class="tree-scene-pill">小满</text>
+        </view>
+        <view class="tree-function-layout">
+          <view class="tree-task-column">
+            <block wx:for="{{dailyTasks}}" wx:key="name">
+              <view class="tree-task-item {{item.done ? 'tree-task-item--done' : 'tree-task-item--todo'}}" data-index="{{index}}" bindtap="toggleTask">
+                <view class="tree-task-icon">{{item.icon}}</view>
+                <view class="tree-task-content">
+                  <text class="tree-task-name">{{item.name}}</text>
+                  <text class="tree-task-detail">{{item.detail}}</text>
+                </view>
+                <text class="tree-task-status">{{item.done ? '已打卡' : '未打卡'}}</text>
+              </view>
+            </block>
+          </view>
+
+          <view class="tree-stage-panel">
+            <view class="tree-stage-decor tree-stage-decor--left"></view>
+            <view class="tree-stage-decor tree-stage-decor--right"></view>
+            <text class="tree-stage-label">生命树</text>
+            <view class="life-tree life-tree--{{completedTaskCount}}">
+              <view class="leaf leaf--1"></view>
+              <view class="leaf leaf--2"></view>
+              <view class="leaf leaf--3"></view>
+              <view class="leaf leaf--4"></view>
+              <view class="leaf leaf--5"></view>
+              <view class="leaf leaf--6"></view>
+              <view class="fruit fruit--1"></view>
+              <view class="fruit fruit--2"></view>
+              <view class="fruit fruit--3"></view>
+              <view class="trunk"></view>
+              <view class="branch branch--left"></view>
+              <view class="branch branch--right"></view>
+              <view class="branch branch--upper-left"></view>
+              <view class="branch branch--upper-right"></view>
+              <view class="pot-shadow"></view>
+              <view class="pot"></view>
+            </view>
+            <view class="progress-track">
+              <view class="progress-fill" style="width: {{treeProgress}}%;"></view>
+              <view class="progress-seed" style="left: calc({{treeProgress}}% - 16rpx);"></view>
+            </view>
+            <text class="progress-text">{{todayGrowthText}}</text>
+            <text class="growth-caption">{{growthCaption}}</text>
+            <view class="tree-days-badge">坚持打卡 {{streakDays}} 天</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">最近身体反馈</text>
+      <view class="metrics-grid">
+        <block wx:for="{{quickStats}}" wx:key="label">
+          <view class="metric-card metric-pane">
+            <text class="meta-text">{{item.label}}</text>
+            <text class="value-text metric-number">{{item.value}}</text>
+            <text class="card-desc metric-note-text">{{item.note}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">从这里继续照顾自己</text>
+      <block wx:for="{{navCards}}" wx:key="key">
+        <view class="zen-action-card action-row" data-path="{{item.path}}" bindtap="goPage">
+          <view>
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+          </view>
+          <text class="gold-text">→</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">本周提醒</text>
+      <view class="list-card insight-list">
+        <block wx:for="{{insights}}" wx:key="*this">
+          <view class="insight-item">
+            <text class="insight-dot"></text>
+            <text class="card-desc insight-text-main">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block page-bottom-gap">
+      <text class="section-title">最近商城订单</text>
+      <block wx:for="{{recentOrders}}" wx:key="name">
+        <view class="zen-row order-row">
+          <view>
+            <text class="card-title">{{item.name}}</text>
+            <text class="meta-text">{{item.time}}</text>
+          </view>
+          <text class="zen-tag">{{item.status}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <tab-bar current="index"></tab-bar>
+</view>

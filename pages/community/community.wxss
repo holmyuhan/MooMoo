@@ -1,0 +1,31 @@
+page {
+  height: 100vh;
+}
+
+.inner-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-row,
+.buddy-row,
+.product-row {
+  margin-top: 18rpx;
+}
+
+.label-card {
+  margin-top: 18rpx;
+  padding: 26rpx;
+}
+
+.label-chips {
+  margin-top: 4rpx;
+}
+
+.product-price {
+  font-size: 30rpx;
+}
+
+.page-bottom-gap {
+  padding-bottom: 20rpx;
+}

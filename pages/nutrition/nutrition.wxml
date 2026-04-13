@@ -1,0 +1,73 @@
+<navigation-bar title="饮食策划室" color="#5a4a3d" background="rgba(248, 243, 233, 0.92)"></navigation-bar>
+
+<view class="page-shell inner-page">
+  <scroll-view class="page-scroll" scroll-y="true" enable-flex="true" show-scrollbar="false">
+    <view class="zen-hero">
+      <text class="page-badge">小满</text>
+      <text class="hero-kicker">热量估算 · 冰箱规划 · 菜谱生成</text>
+      <text class="hero-title">热量测量台</text>
+      <text class="hero-desc">用一致、温和的节奏梳理三餐，从拍照识别到库存管理，都保持和生命树页同样的禅意感。</text>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">今日热量测量</text>
+      <block wx:for="{{calorieItems}}" wx:key="name">
+        <view class="zen-row food-row">
+          <view>
+            <text class="card-title">{{item.name}}</text>
+            <text class="meta-text">{{item.tag}}</text>
+          </view>
+          <text class="value-text">{{item.value}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block two-col-block">
+      <view class="soft-card pane-card photo-pane">
+        <text class="section-title">拍照测热量</text>
+        <view class="photo-frame">
+          <text class="photo-placeholder">对准餐盘拍照</text>
+          <text class="meta-text">识别结果将以同款卡片展开</text>
+        </view>
+        <view class="zen-btn photo-btn">开始拍照</view>
+      </view>
+
+      <view class="soft-card pane-card fridge-pane">
+        <text class="section-title">冰箱内食物</text>
+        <view class="chip-row pantry-chips">
+          <block wx:for="{{fridgeFoods}}" wx:key="*this">
+            <text class="soft-chip">{{item}}</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-title">近期饮食计划</text>
+      <block wx:for="{{mealPlans}}" wx:key="meal">
+        <view class="plan-card meal-card">
+          <view class="meal-head">
+            <text class="card-title">{{item.meal}}</text>
+            <text class="zen-tag">已平衡</text>
+          </view>
+          <text class="card-desc meal-plan">{{item.plan}}</text>
+          <text class="meta-text meal-note">{{item.note}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-block page-bottom-gap">
+      <text class="section-title">使用方式</text>
+      <view class="list-card tip-card">
+        <block wx:for="{{prepTips}}" wx:key="*this">
+          <view class="tip-item">
+            <text class="gold-text tip-index">0{{index + 1}}</text>
+            <text class="card-desc tip-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <tab-bar current="nutrition"></tab-bar>
+</view>

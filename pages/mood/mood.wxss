@@ -1,0 +1,66 @@
+page {
+  height: 100vh;
+}
+
+.inner-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.trend-row {
+  margin-top: 18rpx;
+}
+
+.overeat-card {
+  margin-top: 18rpx;
+  padding: 30rpx;
+}
+
+.overeat-number {
+  font-size: 56rpx;
+}
+
+.overeat-label {
+  margin-top: 6rpx;
+}
+
+.repair-card {
+  margin-top: 18rpx;
+  padding: 14rpx 24rpx;
+}
+
+.repair-item {
+  display: flex;
+  gap: 18rpx;
+  padding: 16rpx 0;
+}
+
+.repair-index {
+  width: 44rpx;
+  flex-shrink: 0;
+}
+
+.repair-text {
+  flex: 1;
+}
+
+.dialogue-card {
+  margin-top: 18rpx;
+  padding: 26rpx;
+}
+
+.dialogue-card--ai {
+  background: rgba(251, 247, 239, 0.98);
+}
+
+.dialogue-card--user {
+  background: rgba(245, 239, 229, 0.98);
+}
+
+.dialogue-text {
+  margin-top: 10rpx;
+}
+
+.page-bottom-gap {
+  padding-bottom: 20rpx;
+}

@@ -1,0 +1,58 @@
+page {
+  height: 100vh;
+}
+
+.inner-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.device-row {
+  margin-top: 18rpx;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18rpx;
+  margin-top: 18rpx;
+}
+
+.metric-pane {
+  padding: 24rpx;
+}
+
+.metric-value-num {
+  margin-top: 20rpx;
+}
+
+.training-card {
+  margin-top: 18rpx;
+  padding: 28rpx;
+}
+
+.routine-card {
+  margin-top: 18rpx;
+  padding: 28rpx;
+}
+
+.routine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.routine-note {
+  margin-top: 12rpx;
+}
+
+.page-bottom-gap {
+  padding-bottom: 20rpx;
+}
+
+@media (max-width: 720rpx) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

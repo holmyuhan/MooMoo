@@ -1,0 +1,10 @@
+<view class="tab-wrap">
+  <view class="tab-bar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view class="tab-item {{current === item.key ? 'tab-item--active' : ''}}" data-path="{{item.path}}" data-key="{{item.key}}" bindtap="switchTab">
+        <text class="tab-icon">{{item.icon}}</text>
+        <text class="tab-text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+</view>
